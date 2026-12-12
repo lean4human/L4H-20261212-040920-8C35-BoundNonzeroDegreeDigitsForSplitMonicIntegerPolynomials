@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each prime $p$, does there exist a constant $c_p\\in\\mathbb{Z}_{\\ge 0}$, depending only on $p$, such that every polynomial $f$ satisfying the assumptions below has at most $c_p$ nonzero digits in the base-$p$ expansion of $\\deg(f)+1$?",
+      "id": "prime-and-uniform-bound",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p →\n    ∃ c : ℕ,\n      ∀ f : Polynomial ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f(x)=\\sum_{k=0}^{d}a_k x^k\\in\\mathbb{Z}[x]$ is monic of degree $d\\ge 0$",
+      "id": "monic-integer-polynomial",
+      "lean_fragment": "∀ f : Polynomial ℤ,\n        f.Monic →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "splits into linear factors over $\\mathbb{Q}$, allowing repeated roots",
+      "id": "rational-linear-factors",
+      "lean_fragment": "(∃ roots : List ℚ,\n          f.map (Int.castRingHom ℚ) =\n            (roots.map fun r => (Polynomial.X : Polynomial ℚ) - Polynomial.C r).prod)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $k$ with $0\\le k\\le d$, we have $p\\nmid a_k$.",
+      "id": "nondivisibility-of-each-coefficient",
+      "lean_fragment": "(∀ k : ℕ, k ≤ f.natDegree → ¬ ((p : ℤ) ∣ f.coeff k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$c_p$ nonzero digits in the base-$p$ expansion of $\\deg(f)+1$?",
+      "id": "nonzero-digits-of-degree-plus-one",
+      "lean_fragment": "((Nat.digits p (f.natDegree + 1)).filter fun digit => digit != 0).length ≤ c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f1c677165b019be85eda56d0ad400cd951644d8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement quantifies a finite bound for each prime over all eligible monic integer polynomials and expresses splitting by a list of rational roots with multiplicity.",
+      "credit": "Wieb Bosma and coauthors attribute the question to Lajos Hajdu, Robert Tijdeman, and Nóra Varga in the 2025 journal article. They cite Nathan J. Fine for the case of the prime two and Hajdu, Tijdeman, and Varga for the prime three, and report the Walnut computation for the prime five.",
+      "motivation": "The question asks whether barring coefficients divisible by a given prime bounds the number of nonzero digits in one more than the degree of a split monic integer polynomial, expressed in that prime base.",
+      "statement": "For each prime $p$, does there exist a constant $c_p\\in\\mathbb{Z}_{\\ge 0}$, depending only on $p$, such that every polynomial $f$ satisfying the assumptions below has at most $c_p$ nonzero digits in the base-$p$ expansion of $\\deg(f)+1$?",
+      "title": "Nonzero digit bounds for split monic integer polynomials"
+    },
+    "zh": {
+      "contribution": "形式化对每个素数分别选取适用于全部合格多项式的有限界，并用允许重复的有理根列表表达完整的首一线性因子分解。",
+      "credit": "Wieb Bosma 等人在二〇二五年的期刊论文中将问题归于 Lajos Hajdu、Robert Tijdeman 和 Nóra Varga。他们引用 Nathan J. Fine 在素数二情形的结果、Hajdu 等人在素数三情形的结果，并报告了使用 Walnut 验证的素数五情形。",
+      "motivation": "问题研究当首一整系数多项式在有理数域上分裂，且各项系数都不被同一个素数整除时，其次数加一在该素数进制中的非零数位个数是否有统一有限界。",
+      "statement": "对于每个素数 $p$，是否存在只依赖于 $p$ 的常数 $c_p\\in\\mathbb{Z}_{\\ge 0}$，使每个满足下列假设的多项式 $f$ 的 $\\deg(f)+1$ 在 $p$ 进制展开中至多有 $c_p$ 个非零数位？",
+      "title": "分裂首一整系数多项式的非零数位界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-040920-8C35-BoundNonzeroDegreeDigitsForSplitMonicIntegerPolynomials",
+  "review_scope": {
+    "boundary_cases": "Monicity excludes the zero polynomial. The constant polynomial one is included by the empty product and its degree plus one contributes one nonzero digit.",
+    "correspondence": {
+      "conclusion": "In the expansion whose base is the chosen prime and whose input is the degree plus one, the number of nonzero digits is at most the common bound for that prime.",
+      "correspondence": "The premise order and conclusion of the frozen proposition give the affirmative version of the first source question. A single uniform bound is chosen before quantifying the polynomial.",
+      "definitions": "The integral coefficient ring, the rational splitting field, and the natural digit count match the corresponding objects in the question. Multiplicities are retained by the root list.",
+      "hypotheses": "The base is prime, the polynomial is monic, its extension to rational coefficients is a product of linear factors, and each integer coefficient up to its degree is indivisible by the same prime.",
+      "reviewer": "site-review-oBycuaJbLikpTBAWvqYyN0NsDrnTRh4O2CsuV0el5E8",
+      "scope": "This review covers the first question on printed page nine of the 2025 journal paper and uses that passage for the origin attribution. The next sentence separately asks whether the prime minus one is a sufficient bound.",
+      "source_statement": "The first question of the final paragraph on printed page nine asks for a finite bound depending only on the prime for each split monic integer polynomial having no coefficient divisible by that prime."
+    },
+    "dependencies": "The proposition imports Mathlib and uses its polynomial, integer divisibility, natural primality, and positional digit definitions. The source cases for individual primes provide context for the question.",
+    "domains": "The prime and its bound are natural numbers, polynomial coefficients are integers, roots are rational numbers, and coefficient indices run from zero through the degree.",
+    "nonvacuity": "For every prime the constant polynomial one and the linear polynomial X plus one meet all the hypotheses, so the uniform bound has admissible inputs in every prime base.",
+    "preparer": "site-publication-4f1c677165b019be85eda56d0ad400cd951644d8",
+    "reviewer": "site-review-oBycuaJbLikpTBAWvqYyN0NsDrnTRh4O2CsuV0el5E8",
+    "source_sha256": "b99f573c19ccc48eb17d7b49dfcd522978fdff1dbf20ee0b06468b641410a4f4",
+    "target_digest": "a9334addaedd3d47ac14ad4dd10a19b3de24e31de23ddb3e6c762a8a3441dabc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lajos Hajdu",
+      "Robert Tijdeman",
+      "Nóra Varga"
+    ],
+    "locator": "Using Walnut to Solve Problems from the OEIS. Section Three, first question in the final paragraph of printed page nine, asking whether a finite bound exists for each prime. The paragraph attributes the question to Hajdu and coauthors, whose paper is reference Seven.",
+    "path": "README.md",
+    "prior_credit": "Bosma and coauthors attribute the question to Lajos Hajdu, Robert Tijdeman, and Nóra Varga. Their paper credits Nathan J. Fine for the case of the prime two and Hajdu, Tijdeman, and Varga for the case of the prime three. Bosma and coauthors verify the case of the prime five with Walnut.",
+    "revision": "4f1c677165b019be85eda56d0ad400cd951644d8",
+    "sha256": "b99f573c19ccc48eb17d7b49dfcd522978fdff1dbf20ee0b06468b641410a4f4"
+  },
+  "source_digest": "b99f573c19ccc48eb17d7b49dfcd522978fdff1dbf20ee0b06468b641410a4f4",
+  "sources": {
+    "README.md": {
+      "sha256": "b99f573c19ccc48eb17d7b49dfcd522978fdff1dbf20ee0b06468b641410a4f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p →\n    ∃ c : ℕ,\n      ∀ f : Polynomial ℤ,\n        f.Monic →\n        (∃ roots : List ℚ,\n          f.map (Int.castRingHom ℚ) =\n            (roots.map fun r => (Polynomial.X : Polynomial ℚ) - Polynomial.C r).prod) →\n        (∀ k : ℕ, k ≤ f.natDegree → ¬ ((p : ℤ) ∣ f.coeff k)) →\n        ((Nat.digits p (f.natDegree + 1)).filter fun digit => digit != 0).length ≤ c\n",
+    "state": "preparing",
+    "target_digest": "a9334addaedd3d47ac14ad4dd10a19b3de24e31de23ddb3e6c762a8a3441dabc"
+  },
+  "target_id": "proposition"
+}

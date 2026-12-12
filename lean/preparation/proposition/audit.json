@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime two is included. Zero, one, and composite bases lie outside the prime predicate.",
+      "clause": "prime-and-uniform-bound",
+      "conclusion": "The conclusion for a fixed prime posits a common upper bound on the digit count across all eligible polynomials.",
+      "definitions": "A natural-number bound expresses a finite nonnegative bound on the cardinality of a finite list of digit positions.",
+      "dependencies": "The proposition explicitly specifies the binding order and uses Mathlib natural primality and the order on natural numbers.",
+      "hypotheses": "The prime predicate restricts the bases to primes and gives bases at least two, as required by ordinary positional notation.",
+      "nonvacuity": "There are prime bases, and for each of them the constant polynomial one and the linear polynomial X plus one meet all the polynomial hypotheses.",
+      "quantifiers": "The universal quantifier ranges over natural primes. The bound is chosen after the prime and before the universal quantifier over polynomials, so one value serves all eligible polynomials for each prime.",
+      "scope_and_credit": "The first question on printed page nine of Bosma and coauthors asks for existence of a finite bound and attributes it to Hajdu and coauthors. The following sentence asks about a specific value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For degree zero, monicity selects the constant polynomial one. The zero polynomial fails monicity, leaving natural degree equal to ordinary degree on the admissible inputs.",
+      "clause": "monic-integer-polynomial",
+      "conclusion": "The shared digit bound is applied to the degree of this integer polynomial after adding one.",
+      "definitions": "The integer polynomial type supplies the coefficient sequence, and the monic predicate fixes the leading coefficient to one.",
+      "dependencies": "Mathlib supplies the integer polynomial type, monicity, coefficient access, and natural degree that represent the source terms.",
+      "hypotheses": "The target uses monicity as an explicit hypothesis, exactly as in the printed question. It leaves the splitting and coefficient conditions as separate hypotheses.",
+      "nonvacuity": "The constant polynomial one and the linear polynomial X plus one are both monic integer polynomials eligible in every prime base.",
+      "quantifiers": "Every integer polynomial is quantified after the common bound is selected. Each polynomial is evaluated under the monic, splitting, and coefficient hypotheses.",
+      "scope_and_credit": "Monicity and integer coefficients come directly from the first source question attributed to Hajdu, Tijdeman, and Varga.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty root list gives the constant polynomial one. Repeated entries are allowed at positive degree.",
+      "clause": "rational-linear-factors",
+      "conclusion": "The digit bound applies to the original integer polynomial once its image in the rational polynomial ring has the required factorization.",
+      "definitions": "Mapping coefficients by the integer-to-rational ring homomorphism and taking a product of monic linear factors expresses complete splitting over the rational field.",
+      "dependencies": "The equivalence uses monicity, coefficient extension to the rational field, and the factorization of a split polynomial as the product of its linear factors.",
+      "hypotheses": "The factored expression is equal to the entire mapped polynomial. Repeating a list entry represents the same rational root with its multiplicity.",
+      "nonvacuity": "The polynomial X plus one maps to a single rational linear factor with root negative one and satisfies the other assumptions in every prime base.",
+      "quantifiers": "The finite list of rational roots is existentially quantified within the hypothesis for each individual polynomial, independently of the choice of bound.",
+      "scope_and_credit": "Having only rational roots is the splitting hypothesis in the printed question that Bosma and coauthors attribute to Hajdu and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the only index is zero. The leading coefficient is one and hence satisfies the condition. Positions beyond the degree are outside the coefficient expansion.",
+      "clause": "nondivisibility-of-each-coefficient",
+      "conclusion": "A polynomial enters the common digit-bound claim only when the divisibility check succeeds at every index from the constant term through the leading term.",
+      "definitions": "The coefficient operation returns the integer coefficient for that index. The chosen natural prime is cast to an integer and integer divisibility is negated.",
+      "dependencies": "The target uses natural degree and polynomial coefficient access together with ordinary integer divisibility after an exact cast.",
+      "hypotheses": "The permitted indices include both endpoints of the coefficient expansion, so even a zero coefficient strictly between them violates the hypothesis.",
+      "nonvacuity": "Both coefficients of the linear polynomial X plus one equal one, which no prime divides, in every admissible base.",
+      "quantifiers": "The coefficient predicate applies to each natural index at most the natural degree of the selected polynomial.",
+      "scope_and_credit": "The source imposes nondivisibility by the same prime used for the positional expansion in the conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the number expanded is one and the count is one in every prime base. Digit order and any zero padding have no effect on this count.",
+      "clause": "nonzero-digits-of-degree-plus-one",
+      "conclusion": "The Lean inequality has the filtered length on the left and the finite bound on the right. Equality at the bound is allowed.",
+      "definitions": "The digit list is the base-prime expansion of one more than the natural degree. Filtering zero entries and taking length counts positions, including repetitions of the same nonzero digit.",
+      "dependencies": "The definition uses Mathlib natural digits, the list filter for nonzero entries, and list length. Digit order does not change the number of retained entries.",
+      "hypotheses": "Primality puts the base in the ordinary positional range and monicity ensures that the natural degree is the degree of a nonzero polynomial.",
+      "nonvacuity": "The degree-zero example attains a positive count and forces any admissible uniform bound for each prime to be at least one.",
+      "quantifiers": "For every eligible polynomial at a given prime, one and the same previously chosen bound limits the number of nonzero digits.",
+      "scope_and_credit": "The count is taken from the first question on printed page nine. The subsequent question about a specific bound and the computational results for particular bases have separate scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ffef9fb908d937f4db888ae3396acb655e19735aec9bae8191913a10985dafad",
+  "repository": "lean4human/L4H-20261212-040920-8C35-BoundNonzeroDegreeDigitsForSplitMonicIntegerPolynomials",
+  "reviewer_operation": "site-review-oBycuaJbLikpTBAWvqYyN0NsDrnTRh4O2CsuV0el5E8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first question in the final paragraph of printed page nine of the fixed 2025 Journal of Integer Sequences article asks whether each prime admits a uniform finite bound for all eligible polynomials. The frozen manuscript and Lean target cover the prime and bound quantifiers, the integral monic polynomial, complete rational splitting with multiplicities, nondivisibility of every coefficient through the degree, and the upper bound on the nonzero digits of one more than the degree. The succeeding sentence asks separately about the particular bound given by the prime minus one. The report explicitly attributes the question to Hajdu, Tijdeman, and Varga. Reference Seven identifies their 2023 Mathematika paper, whose exact question wording and page remain unverified in the available source material.",
+  "source_digest": "b99f573c19ccc48eb17d7b49dfcd522978fdff1dbf20ee0b06468b641410a4f4",
+  "target_id": "proposition"
+}
