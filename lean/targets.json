@@ -24,6 +24,30 @@
           "value": "这个问题研究分裂首一整系数多项式的系数整除条件，对其次数加一的素数进制展开中非零数位个数有何限制。"
         }
       },
+      "review": {
+        "boundary_cases": "Monicity excludes the zero polynomial. The constant polynomial one is included by the empty product and its degree plus one contributes one nonzero digit.",
+        "correspondence": {
+          "conclusion": "In the expansion whose base is the chosen prime and whose input is the degree plus one, the number of nonzero digits is at most the common bound for that prime.",
+          "correspondence": "The premise order and conclusion of the frozen proposition give the affirmative version of the first source question. A single uniform bound is chosen before quantifying the polynomial.",
+          "definitions": "The integral coefficient ring, the rational splitting field, and the natural digit count match the corresponding objects in the question. Multiplicities are retained by the root list.",
+          "hypotheses": "The base is prime, the polynomial is monic, its extension to rational coefficients is a product of linear factors, and each integer coefficient up to its degree is indivisible by the same prime.",
+          "reviewer": "site-review-oBycuaJbLikpTBAWvqYyN0NsDrnTRh4O2CsuV0el5E8",
+          "scope": "This review covers the first question on printed page nine of the 2025 journal paper and uses that passage for the origin attribution. The next sentence separately asks whether the prime minus one is a sufficient bound.",
+          "source_statement": "The first question of the final paragraph on printed page nine asks for a finite bound depending only on the prime for each split monic integer polynomial having no coefficient divisible by that prime."
+        },
+        "dependencies": "The proposition imports Mathlib and uses its polynomial, integer divisibility, natural primality, and positional digit definitions. The source cases for individual primes provide context for the question.",
+        "domains": "The prime and its bound are natural numbers, polynomial coefficients are integers, roots are rational numbers, and coefficient indices run from zero through the degree.",
+        "evidence": {
+          "audit_sha256": "cf1a0194091f10370da8175a8aca2b1d3f8fbca884cd90e20f2d89c4d7941e78",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ffef9fb908d937f4db888ae3396acb655e19735aec9bae8191913a10985dafad"
+        },
+        "nonvacuity": "For every prime the constant polynomial one and the linear polynomial X plus one meet all the hypotheses, so the uniform bound has admissible inputs in every prime base.",
+        "preparer": "site-publication-4f1c677165b019be85eda56d0ad400cd951644d8",
+        "reviewer": "site-review-oBycuaJbLikpTBAWvqYyN0NsDrnTRh4O2CsuV0el5E8",
+        "source_sha256": "b99f573c19ccc48eb17d7b49dfcd522978fdff1dbf20ee0b06468b641410a4f4",
+        "target_digest": "a9334addaedd3d47ac14ad4dd10a19b3de24e31de23ddb3e6c762a8a3441dabc"
+      },
       "source": {
         "authors": [
           "Lajos Hajdu",
@@ -36,7 +60,7 @@
         "revision": "4f1c677165b019be85eda56d0ad400cd951644d8",
         "sha256": "b99f573c19ccc48eb17d7b49dfcd522978fdff1dbf20ee0b06468b641410a4f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a9334addaedd3d47ac14ad4dd10a19b3de24e31de23ddb3e6c762a8a3441dabc"
     }
   }
